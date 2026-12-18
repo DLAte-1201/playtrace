@@ -108,7 +108,7 @@ Each version is a fix for something seen in Sentry. All versions stay in
 | version | change | what in the traces led to it |
 |---|---|---|
 | v0 | the agent as first written: `claude -p` as installed, ordinary chat loop | |
-| v1 | CLI started lean: own system prompt only, no CLI tools, settings, skills, MCP servers or hooks | each `chat` span carried about 85,000 input tokens for a prompt of a few thousand characters; every `cli.call` spent about 6.7 s in `cli.boot` with six `cli.hook SessionStart` children; 16 of 34 calls held two `chat` spans because the model reached for a tool of the CLI |
+| v1 | CLI started lean: own system prompt only, no CLI tools, settings, skills, MCP servers or hooks | each `cli.call` carried about 85,000 input tokens (about 58,000 per `chat` span) for a prompt of a few thousand characters; every `cli.call` spent about 6.7 s in `cli.boot` with six `cli.hook SessionStart` children; 16 of 34 calls held two `chat` spans because the model reached for a tool of the CLI |
 | v2 | answers through the CLI's schema-checked output; a silent call is stopped after 45 s and tried once more | v1 `chat` spans marked `no_json`, and two `cli.call` spans that ran 180 s with no reply |
 | v3 | the system prompt stops calling the actions "tools" | v2 traces full of failed `execute_tool press` spans owned by the CLI: the model tried to call `press` as a function, which cost a second request each time |
 | v4 | append-only prompt, so each call's prompt starts with the previous one | `gen_ai.usage.cache_read.input_tokens` was 17 % of input in v3: every call paid to write the cache again |
