@@ -60,6 +60,11 @@ python -m playtrace run --game lampwick --variant v6
 python -m playtrace run --url https://example.com/your-game/ --variant v6
 ```
 
+The `--game bellwater` preset opens [Bellwater: Last Crossing](https://hardcoalgames.com/bellwater/),
+with 24 crossings across four chapters. The Crossings menu shows progress as
+`n of 24 lights lit`. Clearing all 24 crossings shows
+“Every light in Bellwater is burning. The harbor is safe.”
+
 Each run writes `runs/<run_id>/run.json` (everything, including per-call usage),
 `report.md` (the playtest report) and one screenshot per turn.
 `python scripts/score_lampwick.py runs/*/run.json` says which seeded defects a
@@ -139,8 +144,10 @@ The model's own request time was the same in both (`gen_ai.chat` p50 3.9 s in
 v0, 4.5 s in v6); the difference is what the harness sent and did around it.
 
 The ladder from v0 to v6 was measured earlier the same day on
-`claude-sonnet-5-5`, 12 turns on Bellwater (our own three-level browser puzzle
-game, https://hardcoalgames.com/bellwater/) and 16 turns on Lampwick. Means per run:
+`claude-sonnet-5-5`, with 12 turns on Bellwater and 16 turns on Lampwick.
+The Bellwater measurements are from the original three-level build.
+
+Means per run:
 
 | step | game | runs | input tokens | model requests / CLI calls | CLI-owned tool calls | CLI cost | run time | Lampwick defects named |
 |---|---|---|---|---|---|---|---|---|

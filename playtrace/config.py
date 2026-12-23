@@ -105,9 +105,13 @@ GAMES: dict[str, Game] = {
     "bellwater": Game(
         name="bellwater",
         url="https://hardcoalgames.com/bellwater/",
-        brief="Bellwater, a short browser puzzle game with three levels.",
-        progress_regex=r"(\d+)\s*/\s*3",
-        win_regex=r"All three lights are lit",
+        brief=(
+            "Bellwater: Last Crossing, a browser puzzle game with 24 crossings in four chapters. "
+            "Carry lanterns to lighthouses and check the Crossings menu for the total lights lit. "
+            "Finish all 24 crossings to reach “Every light in Bellwater is burning. The harbor is safe.”"
+        ),
+        progress_regex=r"\b(\d+)\s+of\s+24\s+lights\s+lit\b",
+        win_regex=r"\bEvery light in Bellwater is burning\.\s+The harbor is safe\.",
     ),
     "lampwick": Game(
         name="lampwick",
